@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inscription Investisseur</title>
+  <style>
+    :root { --bg: #f0fdf4; --surface: #ffffff; --text: #14221d; --muted: #4b6359; --border: #cfe4d9; --accent: #059669; --accent-hover: #047857; --error: #dc2626; --radius: 16px; --shadow: 0 12px 32px rgba(4, 120, 87, 0.08); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: linear-gradient(160deg, #ecfdf5 0%, #f8fafc 100%); color: var(--text); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px 16px; }
+    .card { width: 100%; max-width: 560px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 28px 24px; }
+    .back { display: inline-block; margin-bottom: 16px; color: var(--accent); font-weight: 600; font-size: 0.9rem; text-decoration: none; }
+    h1 { font-size: 1.65rem; margin-bottom: 6px; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 22px; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 520px) { .row { grid-template-columns: 1fr; } }
+    .field { margin-bottom: 16px; }
+    label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 6px; }
+    input, select { width: 100%; padding: 11px 12px; border: 1.5px solid var(--border); border-radius: 10px; font-size: 0.95rem; color: var(--text); background: #fff; }
+    input:focus, select:focus { outline: none; border-color: var(--accent); }
+    .pw-wrap { position: relative; }
+    .pw-toggle { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); border: none; background: none; color: var(--muted); cursor: pointer; font-size: 0.85rem; font-weight: 600; }
+    .strength { height: 5px; background: #e5e7eb; border-radius: 99px; margin-top: 6px; overflow: hidden; }
+    .strength-bar { height: 100%; width: 0; transition: width 0.2s ease; }
+    .strength-label { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip input { display: none; }
+    .chip span { display: inline-block; padding: 7px 12px; border-radius: 999px; border: 1.5px solid var(--border); font-size: 0.85rem; cursor: pointer; user-select: none; }
+    .chip input:checked + span { background: #d1fae5; border-color: var(--accent); color: var(--accent-hover); font-weight: 600; }
+    .check { display: flex; align-items: flex-start; gap: 10px; font-size: 0.88rem; color: var(--muted); }
+    .check input { width: auto; margin-top: 3px; }
+    .error { color: var(--error); font-size: 0.82rem; margin-top: 4px; display: none; }
+    .btn { width: 100%; padding: 13px; border: none; border-radius: 10px; background: var(--accent); color: #fff; font-size: 1rem; font-weight: 600; cursor: pointer; margin-top: 8px; }
+    .btn:hover { background: var(--accent-hover); }
+    .success { display: none; margin-top: 16px; padding: 14px; border-radius: 10px; background: #d1fae5; color: #065f46; font-size: 0.92rem; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <a class="back" href="inscription.html">← Changer de profil</a>
+    <h1>Inscription Investisseur</h1>
+    <p class="subtitle">Créez votre compte pour explorer et financer des projets.</p>
+    <form id="investorForm" novalidate>
+      <div class="row">
+        <div class="field">
+          <label for="fullName">Nom complet *</label>
+          <input id="fullName" name="fullName" type="text" required placeholder="Ex. Paul Mbarga" />
+          <p class="error" id="err-fullName">Veuillez saisir votre nom complet.</p>
+        </div>
+        <div class="field">
+          <label for="phone">Téléphone *</label>
+          <input id="phone" name="phone" type="tel" required placeholder="+237 6XX XX XX XX" />
+          <p class="error" id="err-phone">Veuillez saisir un numéro valide.</p>
+        </div>
+      </div>
+      <div class="field">
+        <label for="email">Adresse e-mail *</label>
+        <input id="email" name="email" type="email" required placeholder="vous@exemple.com" />
+        <p class="error" id="err-email">Veuillez saisir une adresse e-mail valide.</p>
+      </div>
+      <div class="field">
+        <label for="password">Mot de passe *</label>
+        <div class="pw-wrap">
+          <input id="password" name="password" type="password" required minlength="8" placeholder="8 caractères minimum" />
+          <button type="button" class="pw-toggle" data-target="password">Afficher</button>
+        </div>
+        <div class="strength"><div class="strength-bar" id="pwBar"></div></div>
+        <div class="strength-label" id="pwLabel">Force du mot de passe</div>
+        <p class="error" id="err-password">Le mot de passe doit contenir au moins 8 caractères.</p>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="investorType">Type d'investisseur *</label>
+          <select id="investorType" name="investorType" required>
+            <option value="">Choisir...</option>
+            <option value="particulier">Particulier / Business Angel</option>
+            <option value="entreprise">Entreprise</option>
+            <option value="fonds">Fonds / Institutionnel</option>
+          </select>
+          <p class="error" id="err-investorType">Veuillez sélectionner un type.</p>
+        </div>
+        <div class="field">
+          <label for="budget">Budget envisagé *</label>
+          <select id="budget" name="budget" required>
+            <option value="">Choisir...</option>
+            <option value="moins-1m">Moins de 1 000 000 FCFA</option>
+            <option value="1m-5m">1 000 000 – 5 000 000 FCFA</option>
+            <option value="5m-25m">5 000 000 – 25 000 000 FCFA</option>
+            <option value="plus-25m">Plus de 25 000 000 FCFA</option>
+          </select>
+          <p class="error" id="err-budget">Veuillez indiquer votre budget.</p>
+        </div>
+      </div>
+      <div class="field">
+        <label>Secteurs d'intérêt</label>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" name="sectors" value="Tech" /><span>Tech & Digital</span></label>
+          <label class="chip"><input type="checkbox" name="sectors" value="Agro" /><span>Agrobusiness</span></label>
+          <label class="chip"><input type="checkbox" name="sectors" value="Energie" /><span>Énergie</span></label>
+          <label class="chip"><input type="checkbox" name="sectors" value="Immobilier" /><span>Immobilier</span></label>
+          <label class="chip"><input type="checkbox" name="sectors" value="Sante" /><span>Santé</span></label>
+        </div>
+      </div>
+      <div class="field">
+        <label class="check">
+          <input id="terms" type="checkbox" required />
+          <span>J'accepte les conditions générales d'utilisation et la politique de confidentialité.</span>
+        </label>
+        <p class="error" id="err-terms">Vous devez accepter les conditions pour continuer.</p>
+      </div>
+      <button class="btn" type="submit">Créer mon compte investisseur</button>
+      <div class="success" id="successBox" role="status"></div>
+    </form>
+  </main>
+  <script>
+    const form = document.getElementById('investorForm');
+    const pw = document.getElementById('password');
+    const pwBar = document.getElementById('pwBar');
+    const pwLabel = document.getElementById('pwLabel');
+    const successBox = document.getElementById('successBox');
+    document.querySelectorAll('.pw-toggle').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const input = document.getElementById(btn.dataset.target);
+        const hidden = input.type === 'password';
+        input.type = hidden ? 'text' : 'password';
+        btn.textContent = hidden ? 'Masquer' : 'Afficher';
+      });
+    });
+    pw.addEventListener('input', () => {
+      const v = pw.value;
+      let score = 0;
+      if (v.length >= 8) score++;
+      if (/[A-Z]/.test(v)) score++;
+      if (/[0-9]/.test(v)) score++;
+      if (/[^A-Za-z0-9]/.test(v)) score++;
+      const colors = ['#e5e7eb', '#dc2626', '#f59e0b', '#10b981', '#047857'];
+      const labels = ['Force du mot de passe', 'Faible', 'Moyen', 'Bon', 'Excellent'];
+      pwBar.style.width = (score * 25) + '%';
+      pwBar.style.background = colors[score];
+      pwLabel.textContent = labels[score];
+    });
+    function showErr(id, show) { document.getElementById('err-' + id).style.display = show ? 'block' : 'none'; return show; }
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.value.trim());
+      const hasErr = [ showErr('fullName', !form.fullName.value.trim()), showErr('phone', form.phone.value.trim().length < 6), showErr('email', !emailOk), showErr('password', form.password.value.length < 8), showErr('investorType', !form.investorType.value), showErr('budget', !form.budget.value), showErr('terms', !form.terms.checked), ].some(Boolean);
+      if (hasErr) { successBox.style.display = 'none'; return; }
+      const sectors = Array.from(form.querySelectorAll('input[name="sectors"]:checked')).map((el) => el.value);
+      const payload = { role: 'investisseur', fullName: form.fullName.value.trim(), phone: form.phone.value.trim(), email: form.email.value.trim(), investorType: form.investorType.value, budget: form.budget.value, sectors, };
+      console.log('Inscription investisseur :', payload);
+      successBox.textContent = 'Inscription réussie ! Bienvenue ' + payload.fullName + '. Votre profil investisseur a été enregistré (simulation côté client).';
+      successBox.style.display = 'block'; form.reset(); pwBar.style.width = '0'; pwLabel.textContent = 'Force du mot de passe';
+    });
+  </script>
+</body>
+</html>

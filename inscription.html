@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inscription — Choisissez votre profil</title>
+  <style>
+    :root { --bg: #f4f6fb; --surface: #ffffff; --text: #172033; --muted: #5b667d; --border: #dce2ee; --primary: #1d4ed8; --primary-hover: #1e40af; --investor: #059669; --founder: #4f46e5; --radius: 16px; --shadow: 0 12px 32px rgba(23, 32, 51, 0.08); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: linear-gradient(160deg, #eef2ff 0%, var(--bg) 55%, #ecfdf5 100%); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px 16px; }
+    .container { width: 100%; max-width: 820px; text-align: center; }
+    .badge { display: inline-block; background: #e0e7ff; color: #3730a3; font-size: 0.85rem; font-weight: 600; padding: 6px 14px; border-radius: 999px; margin-bottom: 16px; }
+    h1 { font-size: clamp(1.8rem, 4vw, 2.4rem); margin-bottom: 10px; }
+    .subtitle { color: var(--muted); font-size: 1.05rem; margin-bottom: 32px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 24px; }
+    .role-card { background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius); padding: 28px 24px; text-align: left; text-decoration: none; color: inherit; box-shadow: var(--shadow); transition: transform 0.2s ease; display: flex; flex-direction: column; gap: 14px; }
+    .role-card:hover, .role-card:focus-visible { transform: translateY(-4px); outline: none; }
+    .role-card.investor:hover, .role-card.investor:focus-visible { border-color: var(--investor); }
+    .role-card.founder:hover, .role-card.founder:focus-visible { border-color: var(--founder); }
+    .icon { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
+    .investor .icon { background: #d1fae5; color: var(--investor); }
+    .founder .icon { background: #e0e7ff; color: var(--founder); }
+    .role-card h2 { font-size: 1.25rem; }
+    .role-card p { color: var(--muted); font-size: 0.95rem; line-height: 1.5; flex: 1; }
+    .cta { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 0.95rem; }
+    .investor .cta { color: var(--investor); }
+    .founder .cta { color: var(--founder); }
+    .footer-note { font-size: 0.9rem; color: var(--muted); }
+    .footer-note a { color: var(--primary); font-weight: 600; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <span class="badge">Création de compte</span>
+    <h1>Rejoignez la plateforme</h1>
+    <p class="subtitle">Sélectionnez votre profil pour accéder au formulaire d'inscription adapté.</p>
+    <section class="grid" aria-label="Choix du profil">
+      <a class="role-card investor" href="inscription-investisseur.html" data-role="investisseur">
+        <div class="icon" aria-hidden="true">💼</div>
+        <h2>Investisseur</h2>
+        <p>Découvrez des projets qualifiés, diversifiez votre portefeuille et suivez vos opportunités d'investissement.</p>
+        <span class="cta">S'inscrire comme investisseur →</span>
+      </a>
+      <a class="role-card founder" href="inscription-porteur.html" data-role="porteur">
+        <div class="icon" aria-hidden="true">🚀</div>
+        <h2>Porteur de projet</h2>
+        <p>Présentez votre initiative, mobilisez des financements et connectez-vous avec des investisseurs engagés.</p>
+        <span class="cta">S'inscrire comme porteur de projet →</span>
+      </a>
+    </section>
+    <p class="footer-note">Vous avez déjà un compte ? <a href="connexion.html">Se connecter</a></p>
+  </main>
+  <script>
+    document.querySelectorAll('.role-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        try { sessionStorage.setItem('selectedRole', card.dataset.role); } catch (_) {}
+      });
+    });
+  </script>
+</body>
+</html>
