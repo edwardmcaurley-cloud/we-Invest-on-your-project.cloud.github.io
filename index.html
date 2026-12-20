@@ -1,74 +1,27 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tremplin</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:#0b1220;color:#f1f5f9;line-height:1.6}
-.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;background:linear-gradient(135deg,#0b1220,#1e3a5f)}
-.hero h1{font-size:3rem;color:#fbbf24;letter-spacing:2px}
-.hero p{max-width:520px;margin:15px 0 35px;color:#cbd5e1}
-.doors{display:flex;gap:20px;flex-wrap:wrap;justify-content:center}
-.door{padding:22px 34px;border-radius:14px;font-size:1.2rem;font-weight:bold;cursor:pointer;border:2px solid #fbbf24;background:transparent;color:#fbbf24}
-section{display:none;padding:50px 20px;max-width:1000px;margin:auto}
-section.active{display:block}
-h2{color:#fbbf24;margin-bottom:15px;font-size:1.8rem}
-.back{background:none;border:none;color:#94a3b8;cursor:pointer;margin-bottom:20px;font-size:1rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;margin:25px 0}
-.card{background:#16213a;border-radius:14px;overflow:hidden}
-.card img{width:100%;height:170px;object-fit:cover}
-.card div{padding:15px}
-.card h3{color:#fbbf24;margin-bottom:6px}
-.note{font-size:.85rem;color:#94a3b8;margin-top:10px}
-.cta{display:inline-block;margin-top:20px;padding:16px 30px;background:#dc2743;color:#fff;border-radius:50px;font-weight:bold;text-decoration:none}
-footer{text-align:center;padding:30px;color:#64748b;font-size:.85rem}
-</style>
-</head>
-<body>
-<div class="hero" id="accueil">
-<h1>TREMPLIN</h1>
-<p>Le point de départ des jeunes entrepreneurs ambitieux.</p>
-<div class="doors">
-<button class="door" onclick="ouvrir('investisseur')">Investisseur</button>
-<button class="door" onclick="ouvrir('createur')">Créateur de projet</button>
-</div>
-</div>
-<section id="investisseur">
-<button class="back" onclick="retour()">← Retour</button>
-<h2>Côté investisseur</h2>
-<p>Tremplin accompagne des projets sérieux dans le monde entier. Plafond d'investissement : 50 millions de dollars.</p>
-<div class="grid">
-<div class="card"><img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=600"><div><h3>Énergie solaire</h3><p>Électrifier des régions entières.</p></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600"><div><h3>Agriculture</h3><p>Nourrir des villes entières.</p></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=600"><div><h3>Technologie</h3><p>Les outils de demain.</p></div></div>
-</div>
-<p class="note">Projets présentés à titre d'inspiration.</p>
-<a class="cta" href="#" onclick="contact();return false;">Me contacter sur Instagram</a>
-</section>
-<section id="createur">
-<button class="back" onclick="retour()">← Retour</button>
-<h2>Côté créateur de projet</h2>
-<p>Tu as une idée solide et tu cherches un financement ? Présente-moi ton projet, je l'étudie personnellement.</p>
-<div class="grid">
-<div class="card"><div><h3>1. Tu me contactes</h3><p>Un clic, et la discussion s'ouvre sur Instagram.</p></div></div>
-<div class="card"><div><h3>2. Tu présentes ton projet</h3><p>Ton idée, ton besoin, ton équipe.</p></div></div>
-<div class="card"><div><h3>3. J'étudie et je réponds</h3><p>Si le projet est solide, on discute.</p></div></div>
-</div>
-<h2>Projets inspirants</h2>
-<div class="grid">
-<div class="card"><img src="https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=600"><div><h3>Jeunes équipes</h3><p>Des fondateurs qui ont osé.</p></div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=600"><div><h3>Ingénierie</h3><p>Des solutions concrètes.</p></div></div>
-</div>
-<a class="cta" href="#" onclick="contact();return false;">Présenter mon projet sur Instagram</a>
-</section>
-<footer>© Tremplin · Projets présentés à titre d'inspiration</footer>
+<form id="registrationForm">
+  <label for="name">Nom complet *</label>
+  <input type="text" id="name" name="name" required placeholder="Votre nom" />
+
+  <label for="email">Adresse e-mail *</label>
+  <input type="email" id="email" name="email" required placeholder="exemple@mail.com" />
+
+  <label for="password">Mot de passe *</label>
+  <input type="password" id="password" name="password" required placeholder="••••••••" />
+
+  <button type="submit">S'inscrire</button>
+</form>
+
 <script>
-var INSTAGRAM="consultantedwards";
-function ouvrir(id){document.getElementById('accueil').style.display='none';document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
-function retour(){document.querySelectorAll('section').forEach(function(s){s.classList.remove('active')});document.getElementById('accueil').style.display='flex';window.scrollTo(0,0)}
-function contact(){window.open('https://ig.me/m/'+INSTAGRAM,'_blank')}
+document.getElementById('registrationForm').addEventListener('submit', function(event) {
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value.trim();
+
+  if (!name || !email || !password) {
+    event.preventDefault();
+    alert('Veuillez remplir tous les champs obligatoires.');
+  } else {
+    alert('Inscription validée !');
+  }
+});
 </script>
-</body>
-</html>
